@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1000" viewBox="0 0 1000 1000">
+<rect width="1000" height="1000" fill="#f0ecf2"/>
+<ellipse cx="500" cy="810" rx="320" ry="50" fill="#f0ecf2" stroke="#9a7ba8" stroke-opacity="0.35"/>
+<rect x="300" y="430" width="400" height="350" rx="60" fill="#9a7ba8"/><rect x="320" y="360" width="360" height="90" rx="30" fill="#735c7e"/>
+<rect x="360" y="520" width="280" height="180" rx="18" fill="#fffdf8"/>
+<text x="500" y="565" text-anchor="middle" font-family="Arial, sans-serif" font-size="30" font-weight="bold" fill="#3c3228">NOOR SKIN</text>
+<text x="500" y="610" text-anchor="middle" font-family="Arial, sans-serif" font-size="27" fill="#5a5046"><tspan x="500" dy="0">Retinol Night</tspan><tspan x="500" dy="36">Cream</tspan></text>
+</svg>

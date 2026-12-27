@@ -1,0 +1,44 @@
+<section class="noor-products">
+  <h2>{{ section.settings.heading }}</h2>
+  <div class="noor-products__grid">
+    {% assign collection = collections[section.settings.collection] %}
+    {% for product in collection.products limit: section.settings.count %}
+      <a class="noor-products__card" href="{{ product.url }}">
+        <img src="{{ product.handle | append: '.svg' | asset_url }}" alt="{{ product.title | escape }}" width="600" height="600" loading="lazy">
+        <span class="noor-products__title">{{ product.title }}</span>
+        <span class="noor-products__price">
+          {{ product.price | money }}
+          {% if product.compare_at_price > product.price %}
+            <s>{{ product.compare_at_price | money }}</s>
+          {% endif %}
+        </span>
+      </a>
+    {% endfor %}
+  </div>
+</section>
+
+<style>
+  .noor-products { padding: 56px 20px; max-width: 1100px; margin: 0 auto; }
+  .noor-products h2 { font-size: 32px; margin: 0 0 24px; color: #33291f; }
+  .noor-products__grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 20px; }
+  .noor-products__card { display: flex; flex-direction: column; gap: 6px; text-decoration: none; }
+  .noor-products__card img { width: 100%; height: auto; border-radius: 16px; }
+  .noor-products__title { font-weight: 600; color: #33291f; }
+  .noor-products__price { color: #7a4b2a; }
+  .noor-products__price s { color: #a08b76; margin-left: 6px; }
+  @media (max-width: 749px) {
+    .noor-products__grid { grid-template-columns: repeat(2, 1fr); gap: 14px; }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Noor products",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "All products" },
+    { "type": "collection", "id": "collection", "label": "Collection" },
+    { "type": "range", "id": "count", "label": "Products to show", "min": 4, "max": 24, "step": 2, "default": 12 }
+  ],
+  "presets": [{ "name": "Noor products" }]
+}
+{% endschema %}

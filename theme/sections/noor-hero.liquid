@@ -1,0 +1,42 @@
+<section class="noor-hero" style="background: {{ section.settings.background }};">
+  <div class="noor-hero__inner">
+    <p class="noor-hero__eyebrow">{{ section.settings.eyebrow }}</p>
+    <h1>{{ section.settings.heading }}</h1>
+    <p class="noor-hero__text">{{ section.settings.text }}</p>
+    <div class="noor-hero__buttons">
+      <a class="noor-hero__button" href="{{ section.settings.button_link }}">{{ section.settings.button_label }}</a>
+      <a class="noor-hero__button noor-hero__button--ghost" href="{{ section.settings.second_link }}">{{ section.settings.second_label }}</a>
+    </div>
+    <p class="noor-hero__note">{{ section.settings.note }}</p>
+  </div>
+</section>
+
+<style>
+  .noor-hero { padding: 72px 20px 64px; text-align: center; }
+  .noor-hero__inner { max-width: 760px; margin: 0 auto; }
+  .noor-hero__eyebrow { letter-spacing: 0.18em; text-transform: uppercase; font-size: 13px; color: #8a6d4f; margin: 0 0 14px; }
+  .noor-hero h1 { font-size: clamp(34px, 6vw, 56px); line-height: 1.1; margin: 0 0 18px; color: #33291f; }
+  .noor-hero__text { font-size: 18px; line-height: 1.55; color: #5d4f40; margin: 0 auto 28px; max-width: 620px; }
+  .noor-hero__buttons { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+  .noor-hero__button { background: #7a4b2a; color: #fff; padding: 14px 28px; border-radius: 999px; text-decoration: none; font-weight: 600; }
+  .noor-hero__button--ghost { background: transparent; color: #7a4b2a; border: 1.5px solid #7a4b2a; }
+  .noor-hero__note { margin-top: 22px; font-size: 14px; color: #8a6d4f; }
+</style>
+
+{% schema %}
+{
+  "name": "Noor hero",
+  "settings": [
+    { "type": "color", "id": "background", "label": "Background", "default": "#f3eade" },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Noor Skin - demo store" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Simple skincare, honest prices" },
+    { "type": "textarea", "id": "text", "label": "Text", "default": "Twelve everyday products for dry, oily and sensitive skin. Not sure what fits you? Tap Ask AI and describe your skin - the assistant searches this store's real catalog and answers with prices." },
+    { "type": "text", "id": "button_label", "label": "Button label", "default": "Shop all products" },
+    { "type": "url", "id": "button_link", "label": "Button link" },
+    { "type": "text", "id": "second_label", "label": "Second button label", "default": "Shop by skin type" },
+    { "type": "url", "id": "second_link", "label": "Second button link" },
+    { "type": "text", "id": "note", "label": "Small note", "default": "Cash on delivery across Pakistan - prices in PKR" }
+  ],
+  "presets": [{ "name": "Noor hero" }]
+}
+{% endschema %}

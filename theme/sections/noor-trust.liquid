@@ -1,0 +1,43 @@
+<section class="noor-trust">
+  <div class="noor-trust__grid">
+    {% for block in section.blocks %}
+      <div class="noor-trust__item" {{ block.shopify_attributes }}>
+        <h3>{{ block.settings.title }}</h3>
+        <p>{{ block.settings.text }}</p>
+      </div>
+    {% endfor %}
+  </div>
+</section>
+
+<style>
+  .noor-trust { padding: 48px 20px; }
+  .noor-trust__grid { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 28px; }
+  .noor-trust__item h3 { margin: 0 0 8px; font-size: 18px; color: #33291f; }
+  .noor-trust__item p { margin: 0; color: #5d4f40; line-height: 1.55; }
+</style>
+
+{% schema %}
+{
+  "name": "Noor trust points",
+  "blocks": [
+    {
+      "type": "point",
+      "name": "Point",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Title", "default": "Honest prices" },
+        { "type": "textarea", "id": "text", "label": "Text", "default": "Every price is in PKR, no hidden charges at checkout." }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Noor trust points",
+      "blocks": [
+        { "type": "point", "settings": { "title": "Ask before you buy", "text": "The AI assistant searches the real catalog and shows real prices, so you pick with full information." } },
+        { "type": "point", "settings": { "title": "Made for Pakistani skin", "text": "Light gels for hot summers, rich creams for dry winters, sunscreen with no white cast." } },
+        { "type": "point", "settings": { "title": "Cash on delivery", "text": "Pay at your door, anywhere in Pakistan. Easy 7-day exchange on unopened items." } }
+      ]
+    }
+  ]
+}
+{% endschema %}

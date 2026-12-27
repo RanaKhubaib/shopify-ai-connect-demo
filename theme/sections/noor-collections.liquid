@@ -1,0 +1,45 @@
+<section class="noor-collections">
+  <h2>{{ section.settings.heading }}</h2>
+  <div class="noor-collections__grid">
+    {% for block in section.blocks %}
+      {% assign collection = collections[block.settings.collection] %}
+      {% if collection != blank %}
+        <a class="noor-collections__card" href="{{ collection.url }}" {{ block.shopify_attributes }}>
+          <span class="noor-collections__title">{{ collection.title }}</span>
+          <span class="noor-collections__count">{{ collection.products_count }} products</span>
+          <span class="noor-collections__text">{{ block.settings.text }}</span>
+        </a>
+      {% endif %}
+    {% endfor %}
+  </div>
+</section>
+
+<style>
+  .noor-collections { padding: 56px 20px 8px; max-width: 1100px; margin: 0 auto; }
+  .noor-collections h2 { font-size: 32px; margin: 0 0 24px; color: #33291f; }
+  .noor-collections__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+  .noor-collections__card { display: flex; flex-direction: column; gap: 6px; padding: 24px; border-radius: 16px; background: #f7f1e8; text-decoration: none; }
+  .noor-collections__title { font-size: 20px; font-weight: 700; color: #33291f; }
+  .noor-collections__count { font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: #8a6d4f; }
+  .noor-collections__text { color: #5d4f40; line-height: 1.5; }
+</style>
+
+{% schema %}
+{
+  "name": "Noor collections",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Shop by skin type" }
+  ],
+  "blocks": [
+    {
+      "type": "collection",
+      "name": "Collection",
+      "settings": [
+        { "type": "collection", "id": "collection", "label": "Collection" },
+        { "type": "text", "id": "text", "label": "Text", "default": "Rich creams and gentle cleansers." }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Noor collections" }]
+}
+{% endschema %}

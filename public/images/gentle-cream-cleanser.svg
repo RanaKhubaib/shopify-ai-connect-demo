@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1000" viewBox="0 0 1000 1000">
+<rect width="1000" height="1000" fill="#f9f4ef"/>
+<ellipse cx="500" cy="810" rx="320" ry="50" fill="#f9f4ef" stroke="#d9b48f" stroke-opacity="0.35"/>
+<polygon points="360,780 400,380 600,380 640,780" fill="#d9b48f"/><rect x="430" y="300" width="140" height="85" fill="#a2876b"/>
+<rect x="360" y="520" width="280" height="180" rx="18" fill="#fffdf8"/>
+<text x="500" y="565" text-anchor="middle" font-family="Arial, sans-serif" font-size="30" font-weight="bold" fill="#3c3228">NOOR SKIN</text>
+<text x="500" y="610" text-anchor="middle" font-family="Arial, sans-serif" font-size="27" fill="#5a5046"><tspan x="500" dy="0">Gentle Cream</tspan><tspan x="500" dy="36">Cleanser</tspan></text>
+</svg>

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1000" viewBox="0 0 1000 1000">
+<rect width="1000" height="1000" fill="#eaeff2"/>
+<ellipse cx="500" cy="810" rx="320" ry="50" fill="#eaeff2" stroke="#6b8ea8" stroke-opacity="0.35"/>
+<rect x="370" y="400" width="260" height="380" rx="40" fill="#6b8ea8"/><rect x="470" y="300" width="60" height="110" fill="#506a7e"/><rect x="470" y="270" width="150" height="35" fill="#282828"/>
+<rect x="360" y="520" width="280" height="180" rx="18" fill="#fffdf8"/>
+<text x="500" y="565" text-anchor="middle" font-family="Arial, sans-serif" font-size="30" font-weight="bold" fill="#3c3228">NOOR SKIN</text>
+<text x="500" y="610" text-anchor="middle" font-family="Arial, sans-serif" font-size="27" fill="#5a5046"><tspan x="500" dy="0">Salicylic Acid 2%</tspan><tspan x="500" dy="36">Exfoliant</tspan></text>
+</svg>

@@ -1,0 +1,52 @@
+{% comment %}
+  AI shopping assistant (AI Connect by TensorPass).
+  The chat answers on the visitor's own AI account through AI Wallet.
+  Visitors without a wallet get 3 free answers a day from the site key.
+  Product data comes from our MCP catalog server, not from the model.
+{% endcomment %}
+
+{% if section.settings.site_key != blank %}
+  <script
+    src="https://cdn.jsdelivr.net/npm/@tensorpass/aiconnect-elements@0.1/dist/aiconnect-elements.js"
+    data-site-key="{{ section.settings.site_key }}"
+    defer
+  ></script>
+  <aiconnect-chat
+    variant="popup"
+    mcp="{{ section.settings.mcp_url }}"
+    heading="{{ section.settings.heading | escape }}"
+    intro="{{ section.settings.intro | escape }}"
+    placeholder="e.g. Best moisturiser for dry skin under Rs 3,000?"
+    launcher-label="{{ section.settings.launcher_label | escape }}"
+    system="{{ section.settings.instructions | escape }}"
+    suggestions='["Best moisturiser for dry skin?", "Serum for dark spots", "Routine for oily, acne-prone skin"]'
+    tool-labels='{"search_products": "Searching the catalog", "get_product": "Reading product details", "list_collections": "Checking collections"}'
+  ></aiconnect-chat>
+  <style>
+    :root {
+      --aic-accent: {{ section.settings.accent_color }};
+      --aic-radius: 16px;
+    }
+  </style>
+{% endif %}
+
+{% schema %}
+{
+  "name": "AI shopping assistant",
+  "settings": [
+    { "type": "text", "id": "site_key", "label": "TensorPass site key", "default": "tpk_HohLqZz2x7QDeTXEPocqpxIb" },
+    { "type": "text", "id": "mcp_url", "label": "MCP catalog server URL", "default": "https://noor-skin-catalog-mcp.vercel.app/api/mcp" },
+    { "type": "text", "id": "heading", "label": "Chat heading", "default": "Ask Noor Skin" },
+    { "type": "text", "id": "intro", "label": "Intro line", "default": "Tell me your skin type and budget, I will find products from the store." },
+    { "type": "text", "id": "launcher_label", "label": "Button label", "default": "Ask AI" },
+    {
+      "type": "textarea",
+      "id": "instructions",
+      "label": "Instructions for the visitor's AI",
+      "default": "You are the shopping assistant for Noor Skin, a skincare store in Pakistan. Always search the catalog with search_products before recommending anything. Only recommend products the tools return, with their real price in PKR and product link. Ask about skin type and budget if the shopper has not said. Keep answers short and practical. Do not give medical advice; for serious skin problems, suggest seeing a dermatologist."
+    },
+    { "type": "color", "id": "accent_color", "label": "Accent colour", "default": "#7a4b2a" }
+  ],
+  "presets": [{ "name": "AI shopping assistant" }]
+}
+{% endschema %}
