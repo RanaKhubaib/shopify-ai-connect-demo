@@ -3,11 +3,13 @@
   The chat answers on the visitor's own AI account through AI Wallet.
   Visitors without a wallet get 3 free answers a day from the site key.
   Product data comes from our MCP catalog server, not from the model.
+  We serve the elements script (v0.1.27) from our own Vercel app instead
+  of a public CDN, so the chat button cannot be blocked by a CDN bot check.
 {% endcomment %}
 
 {% if section.settings.site_key != blank %}
   <script
-    src="https://cdn.jsdelivr.net/npm/@tensorpass/aiconnect-elements@0.1/dist/aiconnect-elements.js"
+    src="https://noor-skin-catalog-mcp.vercel.app/aiconnect-elements.js"
     data-site-key="{{ section.settings.site_key }}"
     defer
   ></script>

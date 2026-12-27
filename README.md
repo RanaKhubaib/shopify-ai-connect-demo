@@ -45,6 +45,13 @@ script tag with `data-site-key`, plus one `<aiconnect-chat>` element with
 `variant="popup"`, the `mcp` address, a `system` instruction and
 suggestion questions.
 
+One change from the docs example: the docs load the elements script from
+jsDelivr, but that CDN answered our test browser with a bot-check page, so
+the chat button never appeared. The docs also allow hosting the script
+with your own files, so `public/aiconnect-elements.js` here is the pinned
+v0.1.27 build, served by the same Vercel app as the MCP server, and the
+theme loads it from there.
+
 ## Run the MCP server locally
 
 ```bash
